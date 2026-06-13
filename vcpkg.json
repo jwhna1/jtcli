@@ -1,0 +1,9 @@
+{
+    "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+    "name": "jtcli",
+    "version": "1.0.0",
+    "description": "Modern SSH/SFTP desktop client built on jtUI",
+    "dependencies": [
+        "libssh2"
+    ]
+}

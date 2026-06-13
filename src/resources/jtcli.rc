@@ -1,0 +1,20 @@
+// Win32 resource script for jtcli.
+// Author: 曾能混 <jwhna1@gmail.com>
+//
+// Resources exported here:
+//   IDI_APPICON  ICON     -> Explorer / taskbar / Alt+Tab thumbnail.
+//   APPICON_PNG  RCDATA   -> 512x512 RGBA PNG for the in-app TitleBar /
+//                            About dialog (decoded once via GDI+ at first
+//                            use; cached as a PixelBuffer for draw_texture).
+//
+// The numeric ID 1 on IDI_APPICON matters: Win32 Explorer picks the lowest
+// ICON id alphabetically when rendering an .exe in the shell, so naming it
+// "1" guarantees ours wins (otherwise a higher-id icon with no path of its
+// own could shadow it).
+
+#include <windows.h>
+
+#define IDI_APPICON 1
+
+IDI_APPICON  ICON     "jtcli.ico"
+APPICON_PNG  RCDATA   "icon.png"

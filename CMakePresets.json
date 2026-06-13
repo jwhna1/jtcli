@@ -1,0 +1,64 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "windows-msvc-base",
+            "hidden": true,
+            "generator": "Visual Studio 17 2022",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "CMAKE_TOOLCHAIN_FILE": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
+                "VCPKG_TARGET_TRIPLET": "x64-windows"
+            },
+            "environment": {
+                "VCPKG_FEATURE_FLAGS": "manifests,versions"
+            }
+        },
+        {
+            "name": "windows-msvc-debug",
+            "displayName": "Windows MSVC x64 Debug",
+            "description": "Visual Studio 17 2022, x64, vcpkg manifest mode. Requires VCPKG_ROOT.",
+            "inherits": "windows-msvc-base"
+        },
+        {
+            "name": "windows-msvc-release",
+            "displayName": "Windows MSVC x64 Release",
+            "inherits": "windows-msvc-base"
+        },
+        {
+            "name": "mingw-cross",
+            "displayName": "Linux → Windows cross (MinGW + Ninja)",
+            "description": "Linux dev box. Requires x86_64-w64-mingw32 toolchain.",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/jtUI-v1.0-rc/cmake/toolchains/mingw-w64-x86_64.cmake",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "build-msvc-debug",
+            "configurePreset": "windows-msvc-debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "build-msvc-release",
+            "configurePreset": "windows-msvc-release",
+            "configuration": "Release"
+        },
+        {
+            "name": "build-mingw-cross",
+            "configurePreset": "mingw-cross"
+        }
+    ]
+}

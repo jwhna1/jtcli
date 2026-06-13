@@ -1,0 +1,49 @@
+MIT License
+
+Copyright (c) 2026 Zeng Nenghun <jwhna1@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-party attributions:
+
+This software links against or embeds the following third-party components.
+Their original licenses are preserved and apply to the respective portions
+of the binary distribution.
+
+- libssh2 (https://www.libssh2.org/)
+  BSD-3-Clause. Pulled in via vcpkg at build time and statically linked into
+  jtcli.exe to provide the real SSH transport.
+
+- vcpkg (https://github.com/microsoft/vcpkg)
+  MIT License. Used as the package manager for native dependencies; not
+  redistributed inside the shipped binary.
+
+- Microsoft DirectX (Direct2D, DirectWrite, Media Foundation, WASAPI)
+  Provided by the Windows SDK. Subject to the Windows SDK license terms.
+
+- @vscode/codicons (https://github.com/microsoft/vscode-codicons)
+  MIT License. Embedded by the bundled jtUI framework. See
+  `jtUI-v1.0-rc/runtime/foundation/include/hui/foundation/codicon_codepoints.hpp`
+  and the accompanying CSS for the glyph table.
+
+- Cascadia Mono / system fallback fonts
+  Loaded at runtime through DirectWrite font collection APIs. Fonts are
+  licensed by their respective authors and not redistributed by this project.

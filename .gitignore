@@ -1,0 +1,95 @@
+# ============================================================
+# jtcli .gitignore
+# jtcli .gitignore
+# ============================================================
+
+# --- 编译产物 ---
+build/
+build-*/
+out/
+cmake-build*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.dmp
+*.so
+*.so.*
+*.a
+*.o
+*.exp
+*.ilk
+
+# Visual Studio / MSBuild 产物
+.vs/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Linux mingw-cross 产物
+build-mingw/
+build-linux/
+*.tlog
+
+# --- vcpkg ---
+vcpkg/
+vcpkg_installed/
+
+# --- 日志 ---
+*.log
+logs/
+config/logs/
+**/config/logs/
+
+# --- 崩溃 dump ---
+*.dmp
+crash-*.dmp
+
+# --- IDE ---
+.vscode/
+.idea/
+*.iml
+
+# --- OS 临时 ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- 编辑器备份 ---
+*~
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+
+# --- Python 缓存（src/resources/ 里有 make_icons.py）---
+__pycache__/
+*.pyc
+
+# --- 根目录临时诊断 asset ---
+# 屏蔽根目录所有 .png,然后 ! 例外掉项目要用的图标源。
+# 未来加诊断截图(UUID 命名 / 中文 bug 描述)自动忽略,
+# 新增正式 asset 显式 ! 列出。
+/*.png
+!/ico01.png
+
+# 临时聊天 / 调试 txt
+/jtcli-*.log
+
+# --- 参考样本（不进开源仓库）---
+doc参考/

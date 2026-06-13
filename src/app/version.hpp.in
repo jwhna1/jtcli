@@ -1,0 +1,32 @@
+// 由 CMake configure_file 从 version.hpp.in 生成 — 不要手动编辑生成产物
+// (gitignore 已排除 build/.../generated/version.hpp)。改版本号:CMakeLists
+// project(... VERSION x.y.z); 改 channel:cmake -DJTCLI_CHANNEL=stable。
+//
+// 生成时机:每次 cmake configure / build。git commit / build date 会随
+// 每次 build 刷新, 所以 crash dump / about 显示永远准确反映当前 exe。
+
+#pragma once
+
+#include <string_view>
+
+namespace jtcli::version {
+
+inline constexpr int Major = @JTCLI_VERSION_MAJOR@;
+inline constexpr int Minor = @JTCLI_VERSION_MINOR@;
+inline constexpr int Patch = @JTCLI_VERSION_PATCH@;
+
+// "x.y.z" 形式, 跟 CMakeLists project(... VERSION ...) 一致。
+inline constexpr std::string_view String = "@JTCLI_VERSION@";
+
+// git rev-parse --short HEAD, 7 位 short hash。无 git 仓库 / 无 commit
+// 时填 "unknown",不影响 build。
+inline constexpr std::string_view GitCommit = "@JTCLI_GIT_COMMIT@";
+
+// configure 时刻 ISO 日期, 格式 YYYY-MM-DD。
+inline constexpr std::string_view BuildDate = "@JTCLI_BUILD_DATE@";
+
+// 发布渠道:dev (开发) / beta (公测) / stable (稳定)。改:
+// cmake -DJTCLI_CHANNEL=stable -B build/...
+inline constexpr std::string_view Channel = "@JTCLI_CHANNEL@";
+
+}  // namespace jtcli::version

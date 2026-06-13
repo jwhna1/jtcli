@@ -1,0 +1,47 @@
+# Build outputs
+/build/
+/build-*/
+/out/
+/bin/
+/lib/
+
+# Tooling
+.codex/
+.cache/
+.vs/
+.vscode/
+.idea/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+compile_commands.json
+Testing/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Build artifacts / tooling 输出
+*.obj
+*.o
+*.a
+*.exe
+*.dll
+
+# 备份 / 截图 / 用户本地素材（demo 媒体）
+*.zip
+*.png
+/test.mp3
+/test.mp4
+
+# Demo 设计参考图（如要纳入仓库请放到 docs/）保持忽略 root 级 PNG
+
+# longclaw_client 是另一个独立项目（参考用 QML 客户端），不入 jtUI 主仓版本控制；
+# 我们用 jtUI 重做这个客户端的工作放在隔壁 /home/jz/longclaw_jtui/ 新仓里
+/longclaw_client/
+
